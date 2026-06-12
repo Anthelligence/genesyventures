@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genesy Ventures Studio — From Vision to Venture</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Genesy brand — Style Guide 04|2025 */
+  --navy:#0A183A;            /* Primary · Pantone 282C */
+  --navy-2:#0D1E47;
+  --surface:#10234F;
+  --surface-2:#142A5C;
+  --border:rgba(209,220,229,.14);   /* #D1DCE5 based */
+  --text:#FFFFFF;
+  --text-2:rgba(242,246,247,.78);   /* #F2F6F7 */
+  --text-3:rgba(209,220,229,.52);   /* #D1DCE5 */
+  --gold:#D0A55F;            /* secondary solid gold */
+  --gold-bright:#EFC977;
+  --gold-deep:#956E46;
+  --gold-soft:rgba(208,165,95,.14);
+  --gold-line:rgba(208,165,95,.38);
+  --teal:#01909B;            /* secondary accent */
+  --grad-gold:linear-gradient(90deg,#956E46 0%,#F9DD8C 28%,#C3944B 55%,#EFC977 80%,#956E46 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:'Poppins',-apple-system,sans-serif;
+  letter-spacing:.02em; /* +20 tracking per brand guide */
+  background:var(--navy);color:var(--text);overflow:hidden;
+}
+.deck{height:100vh;width:100vw;position:relative}
+.slide{
+  position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
+  padding:6vh 8vw;opacity:0;transform:translateY(16px);
+  transition:opacity .5s ease,transform .5s ease;
+  background-size:cover;background-position:center;
+}
+.slide.active{display:flex;opacity:1;transform:translateY(0)}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,rgba(10,24,58,.97) 38%,rgba(10,24,58,.82) 70%,rgba(10,24,58,.62))}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 45% at 80% 8%,rgba(208,165,95,.10),transparent 62%)}
+.inner{position:relative;z-index:2}
+.kicker{font-size:.72rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem}
+h1{font-size:clamp(2.4rem,5.2vw,4.4rem);font-weight:700;line-height:1.08;letter-spacing:.01em}
+h2{font-size:clamp(1.65rem,3.4vw,2.7rem);font-weight:600;line-height:1.14;letter-spacing:.01em;margin-bottom:1.2rem}
+.gold-grad{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(.95rem,1.45vw,1.18rem);font-weight:300;color:var(--text-2);line-height:1.75;max-width:64ch}
+.lead strong{font-weight:600;color:var(--text)}
+.grid{display:grid;gap:1rem;margin-top:2rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:rgba(16,35,79,.78);backdrop-filter:blur(6px);border:1px solid var(--border);border-radius:14px;padding:1.4rem;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--gold-line);transform:translateY(-3px)}
+.card h3{font-size:.98rem;font-weight:600;margin-bottom:.45rem}
+.card p{font-size:.84rem;font-weight:300;color:var(--text-2);line-height:1.65}
+.card .num{font-size:.66rem;font-weight:800;color:var(--gold);letter-spacing:.2em;display:block;margin-bottom:.65rem}
+.stat .v{font-size:clamp(1.6rem,2.9vw,2.4rem);font-weight:700;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .l{font-size:.77rem;font-weight:300;color:var(--text-3);margin-top:.3rem;line-height:1.5}
+.quote{border-left:3px solid var(--gold);padding-left:1.5rem;margin-top:2.2rem;font-size:clamp(1.04rem,1.7vw,1.35rem);font-style:italic;font-weight:400;line-height:1.6;color:var(--text-2);max-width:60ch}
+.tag{display:inline-block;background:var(--gold-soft);color:var(--gold-bright);border:1px solid var(--gold-line);border-radius:999px;padding:.32rem .95rem;font-size:.72rem;font-weight:600;letter-spacing:.08em;margin:.2rem .3rem .2rem 0}
+.divider{width:140px;height:3px;background:var(--grad-gold);margin:1.9rem 0;border-radius:2px}
+
+/* ===== LOGO (brand recreation — gold gradient stairs + Poppins wordmark) ===== */
+.logo{display:flex;align-items:center;gap:.85rem}
+.logo svg{display:block}
+.logo .word .nm{font-size:1.75rem;font-weight:600;letter-spacing:.06em;color:#fff;line-height:1}
+.logo .word .sub{display:flex;align-items:center;gap:.5rem;margin-top:.3rem}
+.logo .word .sub span{font-size:.56rem;font-weight:600;letter-spacing:.42em;color:var(--gold-bright);white-space:nowrap}
+.logo .word .sub i{display:block;height:2px;width:26px;background:var(--grad-gold)}
+.logo.small .word .nm{font-size:1.1rem}
+.logo.small .word .sub span{font-size:.42rem;letter-spacing:.34em}
+.logo.small .word .sub i{width:16px}
+
+/* ===== GOLDEN STAIRS ===== */
+.stairs{display:flex;align-items:flex-end;gap:0;margin-top:2.6rem;height:300px}
+.step{
+  flex:1;position:relative;display:flex;flex-direction:column;justify-content:flex-start;
+  padding:1rem .8rem 0;opacity:0;transform:translateY(18px);
+}
+.step::before{
+  content:"";position:absolute;top:0;left:0;right:6%;height:14px;
+  background:var(--grad-gold);
+  clip-path:polygon(7% 0,100% 0,93% 100%,0 100%);
+}
+.step::after{
+  content:"";position:absolute;inset:14px 0 0 0;
+  background:linear-gradient(180deg,rgba(208,165,95,.13),rgba(208,165,95,.01) 75%);
+}
+.slide.active .step{animation:rise .6s ease forwards}
+.slide.active .step:nth-child(1){animation-delay:.1s}
+.slide.active .step:nth-child(2){animation-delay:.25s}
+.slide.active .step:nth-child(3){animation-delay:.4s}
+.slide.active .step:nth-child(4){animation-delay:.55s}
+.slide.active .step:nth-child(5){animation-delay:.7s}
+.slide.active .step:nth-child(6){animation-delay:.85s}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+.step:nth-child(1){height:34%}
+.step:nth-child(2){height:47%}
+.step:nth-child(3){height:60%}
+.step:nth-child(4){height:73%}
+.step:nth-child(5){height:86%}
+.step:nth-child(6){height:100%}
+.step .sy{font-size:.84rem;font-weight:700;color:var(--gold-bright);position:relative;z-index:2;margin-top:.5rem}
+.step .sl{font-size:.7rem;font-weight:300;color:var(--text-2);line-height:1.5;margin-top:.3rem;padding-right:.4rem;position:relative;z-index:2}
+
+/* stages */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:2.2rem}
+.stage{background:rgba(16,35,79,.82);border:1px solid var(--border);padding:1.6rem 1.4rem;position:relative}
+.stage:first-child{border-radius:14px 0 0 14px}
+.stage:last-child{border-radius:0 14px 14px 0;background:linear-gradient(160deg,rgba(20,42,92,.85),rgba(208,165,95,.12));border-color:var(--gold-line)}
+.stage .sn{font-size:.66rem;font-weight:800;color:var(--gold);letter-spacing:.22em;margin-bottom:.6rem}
+.stage h3{font-size:1.02rem;font-weight:600;margin-bottom:.5rem}
+.stage p{font-size:.83rem;font-weight:300;color:var(--text-2);line-height:1.62}
+.stage .arrow{position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:22px;height:22px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.68rem;color:var(--navy);font-weight:800;z-index:2}
+
+/* timeline */
+.timeline{display:flex;gap:0;margin-top:2.4rem}
+.tstep{flex:1;position:relative;padding-top:1.6rem}
+.tstep::before{content:"";position:absolute;top:6px;left:0;right:0;height:2px;background:var(--border)}
+.tstep::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 16px rgba(208,165,95,.6)}
+.tstep .y{font-size:.92rem;font-weight:700;color:var(--gold-bright)}
+.tstep .d{font-size:.77rem;font-weight:300;color:var(--text-2);line-height:1.55;margin-top:.35rem;padding-right:1.1rem}
+
+/* values strip */
+.values{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.6rem}
+.val{background:rgba(16,35,79,.8);border:1px solid var(--border);border-radius:10px;padding:.7rem 1.1rem;font-size:.78rem;font-weight:300}
+.val b{color:var(--gold-bright);font-weight:700;margin-right:.45rem}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.2rem;background:linear-gradient(transparent,rgba(10,24,58,.95) 45%)}
+.dots{display:flex;gap:.5rem}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(209,220,229,.2);cursor:pointer;transition:all .25s;border:none;padding:0}
+.dot.on{background:var(--gold);transform:scale(1.35)}
+.btns{display:flex;gap:.6rem;align-items:center}
+.nbtn{background:rgba(16,35,79,.9);border:1px solid var(--border);color:var(--text);width:38px;height:38px;border-radius:10px;cursor:pointer;font-size:1rem;transition:all .2s;font-family:inherit}
+.nbtn:hover{border-color:var(--gold);color:var(--gold-bright)}
+.counter{font-size:.74rem;color:var(--text-3);min-width:46px;text-align:center}
+.title-meta{margin-top:2.8rem;display:flex;gap:2.6rem;flex-wrap:wrap}
+.title-meta .a{font-size:.92rem;font-weight:600}
+.title-meta .b{font-size:.74rem;font-weight:300;color:var(--text-3);margin-top:.2rem}
+.rooted{display:flex;gap:2.4rem;margin-top:2.2rem;flex-wrap:wrap}
+.rooted .r{font-size:.78rem;font-weight:300;color:var(--text-3)}
+.rooted .r b{display:block;color:var(--gold-bright);font-size:.98rem;font-weight:700;margin-top:.15rem}
+@media(max-width:880px){
+  .g3,.g4,.g5{grid-template-columns:repeat(2,1fr)}
+  .stages{grid-template-columns:1fr}
+  .stage:first-child{border-radius:14px 14px 0 0}
+  .stage:last-child{border-radius:0 0 14px 14px}
+  .stage .arrow{display:none}
+  .timeline{flex-wrap:wrap}.tstep{flex:1 1 40%}
+  .stairs{height:240px}
+  .step .sl{display:none}
+  .slide{padding:5vh 6vw;overflow-y:auto;justify-content:flex-start;padding-top:7vh;padding-bottom:14vh}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#956E46"/>
+      <stop offset="28%" stop-color="#F9DD8C"/>
+      <stop offset="55%" stop-color="#C3944B"/>
+      <stop offset="80%" stop-color="#EFC977"/>
+      <stop offset="100%" stop-color="#956E46"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="deck" id="deck">
+
+<!-- 1 · TITLE -->
+<section class="slide active" style="background-image:url('https://cdn.prod.website-files.com/681862e1d97ab763d9a0405b/6818750bb0b30a9fb8befe2b_hero-bg-overlay.png')">
+  <div class="veil"></div><div class="glow"></div>
+  <div class="inner">
+    <div class="logo" style="margin-bottom:3rem">
+      <svg width="58" height="44" viewBox="0 0 120 90" aria-hidden="true">
+        <polygon points="40,0 120,0 112,20 32,20" fill="url(#gg)"/>
+        <polygon points="22,35 102,35 94,55 14,55" fill="url(#gg)"/>
+        <polygon points="4,70 84,70 76,90 -4,90" fill="url(#gg)"/>
+      </svg>
+      <div class="word">
+        <div class="nm">GENESY</div>
+        <div class="sub"><i></i><span>VENTURES STUDIO</span><i></i></div>
+      </div>
+    </div>
+    <h1>From Vision<br>to <span class="gold-grad">Venture.</span></h1>
+    <div class="divider"></div>
+    <p class="lead">Genesy Ventures Studio is the operating partner for investors who have capital but need a builder. I create, co-build, and accelerate bold ventures — from concept to impact.</p>
+    <div class="rooted">
+      <div class="r">Rooted in<b>Strategy.</b></div>
+      <div class="r">Powered by<b>Clarity.</b></div>
+      <div class="r">Founded by<b>Syams.</b></div>
+    </div>
+    <div class="title-meta">
+      <div class="m"><div class="a">Anthony Syams</div><div class="b">Founder — Genesy Ventures Studio &amp; COTIT</div></div>
+      <div class="m"><div class="a">Almere, the Netherlands</div><div class="b">Operating internationally</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · THE STORY -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">My Story</div>
+    <h2>I didn't start at zero.<br><span class="gold-grad">I started at minus one.</span></h2>
+    <p class="lead">No inheritance, no network, no safety net — I built my life from the ground up. Every rung on this staircase was earned, not given. That's why our logo is <strong>the Golden Stairs to Success</strong>: it isn't branding. It's biography.</p>
+    <div class="stairs">
+      <div class="step"><div class="sy">−1</div><div class="sl">Below zero. Nothing handed, everything to prove.</div></div>
+      <div class="step"><div class="sy">First hustle</div><div class="sl">Learned to sell before I could afford to fail. Commerce became instinct.</div></div>
+      <div class="step"><div class="sy">First ventures</div><div class="sl">AFIBER, HostPalace, ITSYdot — connectivity, infrastructure, software. Built, ran, learned.</div></div>
+      <div class="step"><div class="sy">COTIT · 2017</div><div class="sl">Supply chain services across manufacturing, distribution, international trade.</div></div>
+      <div class="step"><div class="sy">The leap · 2022</div><div class="sl">Killed all services revenue to go all-in on the platform. Calm in the storm.</div></div>
+      <div class="step"><div class="sy">Genesy</div><div class="sl">The system behind the climb — now offered to partners who want builders, not promises.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · WHAT THE CLIMB BUILT -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">What the Climb Built</div>
+    <h2>Skills earned on the stairs,<br>not in a classroom.</h2>
+    <p class="lead">Coming from minus one builds a different kind of operator. Each capability below was forged by necessity — and sharpened across every venture since.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">COMMERCIAL</span><h3>I sell, and I close</h3><p>Commercially sharp from day one — revenue isn't a department to me, it's a reflex. Every venture I've built had to earn its own oxygen.</p></div>
+      <div class="card"><span class="num">VISION</span><h3>I see what others don't (yet)</h3><p>Pattern recognition across ecosystems — spotting potential where others see risk. I saw supply chain digitization coming in 2017, AI-first before the wave.</p></div>
+      <div class="card"><span class="num">PRODUCT &amp; DESIGN</span><h3>I find the X-factor</h3><p>From product architecture to brand to marketing — a sharp eye for what makes something resonate, not just function.</p></div>
+      <div class="card"><span class="num">LEADERSHIP</span><h3>People build with me, not for me</h3><p>I connect easily, lead with trust, and bring vibe — teams around me feel relaxed, excited, and part of something. Culture is a deliverable.</p></div>
+      <div class="card"><span class="num">EXECUTION</span><h3>I get things done</h3><p>Multi-skilled and above average in everything I touch — strategy through delivery. No handoffs into the void; I close loops.</p></div>
+      <div class="card"><span class="num">CHARACTER</span><h3>Calm in the storm</h3><p>Rooted in wisdom and spirituality. Always positive, steady under pressure — because I've already survived worse than a bad quarter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · HOW I LEAD -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">How I Lead</div>
+    <h2>Integrity isn't a slide.<br><span class="gold-grad">It's the operating system.</span></h2>
+    <p class="lead">I know my strengths and my weaknesses, and I work on both relentlessly — personally, in business, in everything I do. I bring honesty, high integrity, and an adventurous spirit that energizes the room without overpowering it.</p>
+    <div class="quote">"I'd rather <span class="gold-grad" style="font-style:italic">be the testimony</span> than speak empty words."</div>
+    <div class="values">
+      <div class="val"><b>Clarity</b>Sharp focus in a noisy world</div>
+      <div class="val"><b>Integrity</b>Embedded in every decision</div>
+      <div class="val"><b>Collaboration</b>We co-create, always</div>
+      <div class="val"><b>Adaptability</b>Evolving with boldness and care</div>
+      <div class="val"><b>Vision</b>Seeing potential where others see risk</div>
+      <div class="val"><b>Impact</b>Measured by lasting value created</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PROOF: COTIT -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">The Testimony · COTIT</div>
+    <h2>One venture, built end-to-end.<br><span class="gold-grad">Twice.</span></h2>
+    <p class="lead">COTIT is the proof behind the words: founded, pivoted, rebuilt, and scaled into a modular supply chain visibility &amp; control platform — with no studio behind me. I was the studio.</p>
+    <div class="timeline">
+      <div class="tstep"><div class="y">2017</div><div class="d">Founded as a supply chain mediation company — manufacturing, distribution, international trade</div></div>
+      <div class="tstep"><div class="y">2018</div><div class="d">Started building software from recurring operational problems seen across clients</div></div>
+      <div class="tstep"><div class="y">2022</div><div class="d">Killed all services revenue to go all-in on the platform — the pivot most founders never dare</div></div>
+      <div class="tstep"><div class="y">2023</div><div class="d">Rebrand; businesses now run their daily operations on COTIT</div></div>
+      <div class="tstep"><div class="y">2025</div><div class="d">AI-first strategy: modular, scalable, future-ready</div></div>
+    </div>
+    <div class="grid g4" style="margin-top:2.2rem">
+      <div class="card stat"><div class="v">500+</div><div class="l">Active users</div></div>
+      <div class="card stat"><div class="v">50+</div><div class="l">Technology partners</div></div>
+      <div class="card stat"><div class="v">30+</div><div class="l">Integration partners</div></div>
+      <div class="card stat"><div class="v">15+</div><div class="l">Countries</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · THE PROBLEM -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">The Problem</div>
+    <h2>Capital is abundant.<br>Operating capability is not.</h2>
+    <p class="lead">Family Offices and smaller VCs share the same structural gap: they can fund ventures, but they can't build them.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">GAP 01</span><h3>Deals without builders</h3><p>Direct investing and venture building demand operators on the ground. Most investment teams are built to allocate — not to execute.</p></div>
+      <div class="card"><span class="num">GAP 02</span><h3>Portfolio value left idle</h3><p>Portfolio companies underperform not from lack of capital, but from lack of hands-on operating support between board meetings.</p></div>
+      <div class="card"><span class="num">GAP 03</span><h3>Advisors aren't aligned</h3><p>Consultants bill hours and leave. What's missing is a partner with skin in the game who stays through the build and beyond.</p></div>
+    </div>
+    <div class="quote">The result: capital that wants to build — <span class="gold-grad" style="font-style:italic">and nobody who can.</span></div>
+  </div>
+</section>
+
+<!-- 7 · GENESY -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">The Answer · Genesy Ventures Studio</div>
+    <h2>More than a studio —<br><span class="gold-grad">a launchpad for transformation.</span></h2>
+    <p class="lead">An international strategy and venture-building firm that transforms early-stage ideas into structured, fundable, and scalable ventures. Full-stack, hands-on, accountable.</p>
+    <div class="grid g5">
+      <div class="card"><span class="num">01</span><h3>Venture Strategy &amp; Design</h3><p>Shape and validate ideas into fundable concepts on strong strategic foundations</p></div>
+      <div class="card"><span class="num">02</span><h3>Growth &amp; Business Development</h3><p>Traction through smart go-to-market, partnerships, and revenue models</p></div>
+      <div class="card"><span class="num">03</span><h3>Fundraising &amp; Financial Architecture</h3><p>Structure ventures for funding — pitch, capital strategy, investor alignment</p></div>
+      <div class="card"><span class="num">04</span><h3>Digital Product Co-Creation</h3><p>Design and co-develop platforms and tools with impact in mind</p></div>
+      <div class="card"><span class="num">05</span><h3>International Project Structuring</h3><p>Cross-border setups, governance, and strategic operations</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · THESIS -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">The Genesy Thesis</div>
+    <h2>Five converging sectors.<br><span class="gold-grad">One frontier.</span></h2>
+    <p class="lead">Genesy builds at the intersection of sectors converging on one outcome: <strong>the optimization of human and organizational performance through intelligent systems.</strong></p>
+    <div class="grid g5">
+      <div class="card"><span class="num">01</span><h3>AI &amp; Intelligent Systems</h3><p>Automation, agents, decision intelligence</p></div>
+      <div class="card"><span class="num">02</span><h3>Supply Chain Optimization</h3><p>Visibility, traceability, resilience, emerging-market logistics</p></div>
+      <div class="card"><span class="num">03</span><h3>Robotics</h3><p>Industrial, autonomous, human-assistive</p></div>
+      <div class="card"><span class="num">04</span><h3>Wearables &amp; Human Enhancement</h3><p>Performance tracking, biometric intelligence</p></div>
+      <div class="card"><span class="num">05</span><h3>Life Sciences Convergence</h3><p>Health data, longevity, diagnostics, human optimization</p></div>
+    </div>
+    <div class="quote">Each sector is investable alone. Together they compound — <span class="gold-grad" style="font-style:italic">and Genesy stands at every intersection.</span></div>
+  </div>
+</section>
+
+<!-- 9 · BEACHHEAD -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">The Beachhead</div>
+    <h2>We start where I'm strongest:<br><span class="gold-grad">supply chain.</span></h2>
+    <p class="lead">Every partnership starts in supply chain visibility &amp; optimization — my deepest network, most active traction, and strongest proof through COTIT. From there, we expand into the broader thesis.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Deepest network</h3><p>Years of relationships across manufacturers, distributors, retailers, and logistics operators in 15+ countries.</p></div>
+      <div class="card"><h3>Live proof</h3><p>COTIT is operational evidence — real companies running real supply chains on technology I built.</p></div>
+      <div class="card"><h3>Structural tailwind</h3><p>EU traceability and ESG mandates are forcing supply chain digitization. The demand curve is structural, not cyclical.</p></div>
+    </div>
+    <div style="margin-top:1.8rem">
+      <span class="tag">Visibility</span><span class="tag">Traceability</span><span class="tag">Resilience</span><span class="tag">Emerging-market logistics</span><span class="tag" style="border-style:dashed">→ then: AI · Robotics · Wearables · Life Sciences</span>
+    </div>
+  </div>
+</section>
+
+<!-- 10 · MODEL -->
+<section class="slide">
+  <div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">The Partnership Model</div>
+    <h2>Three stages up the staircase.<br>Risk steps down, alignment steps up.</h2>
+    <p class="lead">You don't have to trust a pitch — the model earns trust by stages. Each stage de-risks the next.</p>
+    <div class="stages">
+      <div class="stage">
+        <div class="sn">STAGE 1</div>
+        <h3>Builder for Hire</h3>
+        <p>You fund a venture; I build it. Defined scope, defined milestones. You see exactly how I work before deepening the relationship.</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="stage">
+        <div class="sn">STAGE 2</div>
+        <h3>Embedded Operator</h3>
+        <p>I activate and optimize across your portfolio — installing systems, unblocking growth, raising performance where value is leaking.</p>
+        <div class="arrow">→</div>
+      </div>
+      <div class="stage">
+        <div class="sn">STAGE 3</div>
+        <h3>Co-Investment Partner</h3>
+        <p>We co-invest and co-build from deal inception. Shared upside, shared risk, shared conviction — for the long term.</p>
+      </div>
+    </div>
+    <div class="quote">The destination: your trusted long-term operator partner — <span class="gold-grad" style="font-style:italic">the builder behind your capital.</span></div>
+  </div>
+</section>
+
+<!-- 11 · ASK -->
+<section class="slide" style="background-image:url('https://cdn.prod.website-files.com/681862e1d97ab763d9a0405b/6818a2ae6f4c816ea90383cc_cta-image.png')">
+  <div class="veil"></div><div class="glow"></div>
+  <div class="inner">
+    <div class="kicker">Next Step</div>
+    <h2>Let's build ventures<br><span class="gold-grad">that matter.</span></h2>
+    <p class="lead">No retainers, no fund structures, no leap of faith. We scope one Stage-1 venture build in supply chain — defined milestones, transparent economics — and let the work make the case for everything that follows.</p>
+    <div class="grid g3">
+      <div class="card"><span class="num">STEP 1</span><h3>Working session</h3><p>90 minutes on your thesis, portfolio, and where a build creates most value.</p></div>
+      <div class="card"><span class="num">STEP 2</span><h3>Scoped proposal</h3><p>One venture or portfolio activation: scope, milestones, economics, timeline — on paper within two weeks.</p></div>
+      <div class="card"><span class="num">STEP 3</span><h3>Build</h3><p>Execution begins. You watch how I work — and decide from evidence, not promises.</p></div>
+    </div>
+    <div class="title-meta" style="margin-top:2.4rem">
+      <div class="m"><div class="a">Anthony Syams</div><div class="b">Founder, Genesy Ventures Studio</div></div>
+      <div class="m"><div class="a">+31 6 1 777 48 44</div><div class="b">Direct line</div></div>
+      <div class="m"><div class="a">anthony@genesyventures.studio</div><div class="b">Randstad 22-45, 1316 BW Almere, the Netherlands</div></div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<nav class="nav">
+  <div class="logo small">
+    <svg width="26" height="20" viewBox="0 0 120 90" aria-hidden="true">
+      <polygon points="40,0 120,0 112,20 32,20" fill="url(#gg)"/>
+      <polygon points="22,35 102,35 94,55 14,55" fill="url(#gg)"/>
+      <polygon points="4,70 84,70 76,90 -4,90" fill="url(#gg)"/>
+    </svg>
+    <div class="word">
+      <div class="nm">GENESY</div>
+      <div class="sub"><i></i><span>VENTURES STUDIO</span><i></i></div>
+    </div>
+  </div>
+  <div class="dots" id="dots"></div>
+  <div class="btns">
+    <button class="nbtn" id="prev" aria-label="Previous">←</button>
+    <span class="counter" id="counter"></span>
+    <button class="nbtn" id="next" aria-label="Next">→</button>
+  </div>
+</nav>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const dotsEl=document.getElementById('dots');
+const counter=document.getElementById('counter');
+let i=0;
+slides.forEach((_,k)=>{
+  const d=document.createElement('button');
+  d.className='dot'+(k===0?' on':'');
+  d.onclick=()=>go(k);
+  dotsEl.appendChild(d);
+});
+const dots=[...dotsEl.children];
+function go(n){
+  if(n<0||n>=slides.length)return;
+  slides[i].classList.remove('active');
+  dots[i].classList.remove('on');
+  i=n;
+  slides[i].classList.add('active');
+  dots[i].classList.add('on');
+  counter.textContent=(i+1)+' / '+slides.length;
+}
+document.getElementById('prev').onclick=()=>go(i-1);
+document.getElementById('next').onclick=()=>go(i+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown')go(i+1);
+  if(e.key==='ArrowLeft'||e.key==='PageUp')go(i-1);
+  if(e.key==='Home')go(0);
+  if(e.key==='End')go(slides.length-1);
+});
+let tx=null;
+document.addEventListener('touchstart',e=>tx=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{
+  if(tx===null)return;
+  const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>50)go(dx<0?i+1:i-1);
+  tx=null;
+});
+counter.textContent='1 / '+slides.length;
+</script>
+</body>
+</html>
